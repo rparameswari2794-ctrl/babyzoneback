@@ -17,8 +17,9 @@ DEBUG = False
 ALLOWED_HOSTS = [
     'localhost', 
     '127.0.0.1', 
-    'yourusername.pythonanywhere.com', 
-    'www.yourusername.pythonanywhere.com',
+    'Eswari0207.pythonanywhere.com', 
+    'eswari0207.pythonanywhere.com',
+    '.vercel.app',
 ]
 
 # Application definition
@@ -76,12 +77,8 @@ if 'PYTHONANYWHERE_DOMAIN' in os.environ:
     # Production on PythonAnywhere
     DATABASES = {
         'default': {
-            'ENGINE': 'django.db.backends.mysql',
-            'NAME': os.environ.get('DB_NAME', 'yourusername$babyzone'),
-            'USER': os.environ.get('DB_USER', 'yourusername'),
-            'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-            'HOST': os.environ.get('DB_HOST', 'yourusername.mysql.pythonanywhere-services.com'),
-            'PORT': '3306',
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
 else:
@@ -170,23 +167,19 @@ ALLOWED_HOSTS = [
     '.vercel.app',  # Allow all Vercel domains
 ]
 
-# CORS Settings - Add your actual Vercel URL
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://babyzonefront-8c53rfdgh-parameswaris-projects-73759774.vercel.app",  # Your actual Vercel URL
-    "https://babyzone-frontend.vercel.app",  # Your frontend domain
-    "https://*.vercel.app",  # Allow all Vercel preview deployments
+    "https://babyzonefront-8c53rfdgh-parameswaris-projects-73759774.vercel.app",
+    "https://babyzone-frontend.vercel.app",
+    "https://*.vercel.app",
 ]
-
-# For testing only, you can temporarily allow all origins
-# CORS_ALLOW_ALL_ORIGINS = True  # Uncomment for testing only
 
 CORS_ALLOW_CREDENTIALS = True
 
-# Optional: Add these for better CORS handling
+# Allow all methods and headers
 CORS_ALLOW_METHODS = [
     'DELETE',
     'GET',
@@ -208,6 +201,10 @@ CORS_ALLOW_HEADERS = [
     'x-requested-with',
 ]
 
+CORS_ALLOW_CREDENTIALS = True
+
+
+>>>>>>> Stashed changes
 # Razorpay Configuration
 RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', 'rzp_test_SNZv5dwM6xY4qy')
 RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', 'ceMrC2NanPLaJWzzzieeq0hA')
