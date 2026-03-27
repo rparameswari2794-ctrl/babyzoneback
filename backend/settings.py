@@ -161,16 +161,52 @@ SIMPLE_JWT = {
     'USER_ID_CLAIM': 'user_id',
 }
 
-# CORS Settings
+# ALLOWED_HOSTS - Add your Vercel domain
+ALLOWED_HOSTS = [
+    'localhost', 
+    '127.0.0.1', 
+    'eswari0207.pythonanywhere.com',  # Your actual username
+    'www.eswari0207.pythonanywhere.com',
+    '.vercel.app',  # Allow all Vercel domains
+]
+
+# CORS Settings - Add your actual Vercel URL
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://your-frontend-app.vercel.app",  # Update with your frontend URL
+    "https://babyzonefront-8c53rfdgh-parameswaris-projects-73759774.vercel.app",  # Your actual Vercel URL
+    "https://babyzone-frontend.vercel.app",  # Your frontend domain
+    "https://*.vercel.app",  # Allow all Vercel preview deployments
 ]
 
+# For testing only, you can temporarily allow all origins
+# CORS_ALLOW_ALL_ORIGINS = True  # Uncomment for testing only
+
 CORS_ALLOW_CREDENTIALS = True
+
+# Optional: Add these for better CORS handling
+CORS_ALLOW_METHODS = [
+    'DELETE',
+    'GET',
+    'OPTIONS',
+    'PATCH',
+    'POST',
+    'PUT',
+]
+
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
 
 # Razorpay Configuration
 RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', 'rzp_test_SNZv5dwM6xY4qy')
